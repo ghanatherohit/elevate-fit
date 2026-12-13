@@ -1005,7 +1005,7 @@ export default function RoutineListClient({ onOpenItem }: RoutineListClientProps
     selectedTotal > 0 ? Math.round((selectedDone / selectedTotal) * 100) : 0;
 
   return (
-    <div className="grid gap-4">
+    <div className="grid min-w-0 max-w-full gap-4">
       <GlassCard className="grid gap-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>

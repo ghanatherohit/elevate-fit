@@ -1071,7 +1071,7 @@ export default function GymClient() {
     atlasSections[0];
 
   return (
-    <motion.div className="grid gap-5" variants={container} initial="hidden" animate="show">
+    <motion.div className="grid min-w-0 max-w-full gap-5" variants={container} initial="hidden" animate="show">
       <motion.div variants={item}>
         <SectionHeader title="Gym" action="Training library" />
       </motion.div>

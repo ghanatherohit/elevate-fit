@@ -284,7 +284,7 @@ export default function SettingsClient() {
 
   return (
     <motion.div
-      className="grid gap-3"
+      className="grid min-w-0 max-w-full gap-3"
       variants={container}
       initial="hidden"
       animate="show"
