@@ -439,7 +439,7 @@ export default function ProgressClient() {
 
   return (
     <motion.div
-      className="grid gap-5"
+      className="grid min-w-0 max-w-full gap-5"
       variants={container}
       initial="hidden"
       animate="show"
