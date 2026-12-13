@@ -28,11 +28,11 @@ export default function RoutineSkeleton() {
             <Skeleton className="h-8 w-28 rounded-xl" />
           </div>
         </div>
-        <div className="grid grid-cols-7 gap-2">
+        <div className="grid grid-cols-7 gap-1.5 sm:gap-2">
           {Array.from({ length: 7 }).map((_, index) => (
             <div
               key={index}
-              className="grid place-items-center gap-1 rounded-2xl bg-card-strong/35 px-1 py-2.5"
+              className="grid min-w-0 place-items-center gap-1 rounded-2xl bg-card-strong/35 px-0.5 py-2.5 sm:px-1"
             >
               <Skeleton className="h-2 w-6" />
               <Skeleton className="h-4 w-5" />

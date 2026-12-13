@@ -49,7 +49,7 @@ export default function RecipesSkeleton() {
           <Skeleton className="h-6 w-16 rounded-xl" />
         </div>
         <Skeleton className="h-9 w-full rounded-xl" />
-        <div className="grid grid-cols-4 gap-1 rounded-xl bg-card-strong/40 p-1">
+        <div className="grid grid-cols-2 gap-1 rounded-xl bg-card-strong/40 p-1 sm:grid-cols-4">
           {[0, 1, 2, 3].map((key) => (
             <Skeleton key={key} className="h-10 w-full rounded-lg" />
           ))}

@@ -96,15 +96,15 @@ export default function BottomNav() {
 
   return (
     <nav
-      className={`fixed bottom-0 left-0 right-0 z-20 transition duration-200 ${
+      className={`bottom-nav fixed bottom-0 left-0 right-0 z-20 transition duration-200 ${
         overlayLocked
           ? "pointer-events-none translate-y-full opacity-0"
           : "translate-y-0 opacity-100"
       }`}
       aria-hidden={overlayLocked}
     >
-      <div className="mx-auto max-w-md px-5 pb-6">
-        <div className="glass-card flex items-center justify-between px-5 py-3">
+      <div className="mx-auto max-w-md px-1">
+        <div className="glass-card grid grid-cols-6 items-center gap-0 px-1 py-3 sm:px-5">
           {navItems.map((item) => {
             const isActive = isActiveRoute(pathname ?? "", item.key);
             const Icon = item.icon;
@@ -114,14 +114,14 @@ export default function BottomNav() {
                 href={item.href}
                 tabIndex={overlayLocked ? -1 : undefined}
                 aria-current={isActive ? "page" : undefined}
-                className={`flex flex-col items-center gap-1 text-[10px] font-medium transition-colors duration-200 ${
+                className={`flex min-w-0 max-w-full flex-col items-center gap-1 text-[9px] font-medium transition-colors duration-200 sm:text-[10px] ${
                   isActive
                     ? "text-foreground"
                     : "text-muted"
                 }`}
               >
                 <span
-                  className={`flex h-8 w-8 items-center justify-center rounded-xl border border-transparent transition-colors duration-200 ${
+                  className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-transparent transition-colors duration-200 ${
                     isActive
                       ? "bg-card-strong text-accent"
                       : "bg-transparent"
@@ -129,7 +129,9 @@ export default function BottomNav() {
                 >
                   <Icon className="text-lg" aria-hidden="true" />
                 </span>
-                {item.label}
+                <span className="w-full truncate text-center leading-tight">
+                  {item.label}
+                </span>
               </Link>
             );
           })}

@@ -15,9 +15,9 @@ export default function AuthShell({
   showBrandLink = false,
 }: AuthShellProps) {
   return (
-    <div className="app-bg relative min-h-screen overflow-hidden">
+    <div className="app-bg relative min-h-screen overflow-x-clip overflow-y-hidden">
       <div
-        className="pointer-events-none absolute inset-0 opacity-90"
+        className="pointer-events-none absolute inset-0 overflow-hidden opacity-90"
         aria-hidden
       >
         <div className="absolute -left-24 top-[-10%] h-[55vh] w-[55vh] rounded-full bg-[radial-gradient(circle,var(--ambient-1),transparent_68%)] blur-2xl" />

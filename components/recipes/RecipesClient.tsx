@@ -622,10 +622,10 @@ export default function RecipesClient() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -8, scale: 0.98 }}
             transition={{ duration: 0.2 }}
-            className="fixed right-4 top-4 z-70"
+            className="pointer-events-none fixed top-4 right-4 z-70 max-w-[calc(100vw-2rem)]"
           >
             <div
-              className={`max-w-xs rounded-2xl border px-3 py-2 text-xs shadow-lg ${
+              className={`pointer-events-auto max-w-xs rounded-2xl border px-3 py-2 text-xs shadow-lg ${
                 toast.type === "success"
                   ? "border-accent/40 bg-card text-foreground"
                   : "border-accent/45 bg-card text-accent"
@@ -638,7 +638,7 @@ export default function RecipesClient() {
       </AnimatePresence>
 
       <motion.div
-        className="grid gap-3"
+        className="grid min-w-0 max-w-full gap-3"
         variants={container}
         initial="hidden"
         animate="show"
@@ -864,7 +864,7 @@ export default function RecipesClient() {
                           activityLevel: option.value,
                         }))
                       }
-                      className={`rounded-lg px-2 py-2 text-center text-[11px] font-medium transition ${
+                      className={`rounded-lg px-2 py-2 text-center text-[11px] font-medium leading-tight transition ${
                         profile.activityLevel === option.value
                           ? "bg-accent/15 text-accent"
                           : "bg-card-strong/40 text-muted"
@@ -886,7 +886,7 @@ export default function RecipesClient() {
                       onClick={() =>
                         setProfile((prev) => ({ ...prev, goal: option.value }))
                       }
-                      className={`rounded-lg px-2 py-2 text-center text-[11px] font-medium transition ${
+                      className={`rounded-lg px-2 py-2 text-center text-[11px] font-medium leading-tight transition ${
                         profile.goal === option.value
                           ? "bg-accent/15 text-accent"
                           : "bg-card-strong/40 text-muted"
@@ -1030,7 +1030,7 @@ export default function RecipesClient() {
         ) : (
           <motion.div
             key="meals"
-            className="grid gap-3"
+            className="grid min-w-0 max-w-full gap-3"
             variants={item}
             initial="hidden"
             animate="show"
@@ -1197,7 +1197,7 @@ export default function RecipesClient() {
               className="soft-tile w-full px-3 py-2 text-sm text-foreground outline-none placeholder:text-muted"
             />
 
-            <div className="grid grid-cols-4 gap-1 rounded-xl bg-card-strong/40 p-1">
+            <div className="grid grid-cols-2 gap-1 rounded-xl bg-card-strong/40 p-1 sm:grid-cols-4">
               {mealTabs.map((tab) => {
                 const active = selectedTab === tab;
                 return (
@@ -1431,7 +1431,9 @@ function RecipeModal({
             <div className="type-kicker">
               {recipe.meal} · {recipe.timeMinutes} min
             </div>
-            <h3 className="type-title mt-0.5 leading-snug">{recipe.title}</h3>
+            <h3 className="type-title mt-0.5 break-words leading-snug">
+              {recipe.title}
+            </h3>
           </div>
           <div className="flex shrink-0 gap-1">
             <button
